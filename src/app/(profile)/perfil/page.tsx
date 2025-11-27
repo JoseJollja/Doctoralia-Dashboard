@@ -7,7 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Role } from '@/enum/role.enum';
 import { useQuery } from '@/hooks/useQuery';
 import { AppointmentResponse } from '@/interfaces/response.interface';
-import { CitasMock } from '@/mock/citas.mock';
+// import { CitasMock } from '@/mock/citas.mock';
 import { getRangeForDate, getTodayRange } from '@/utils/dates';
 import axios from 'axios';
 import { useState } from 'react';
@@ -16,7 +16,7 @@ export default function AppointmentPage() {
   const { token, user: userData } = useAuth();
   const [date, setDate] = useState(() => getTodayRange());
 
-  const { isLoading } = useQuery<AppointmentResponse[]>({
+  const { isLoading, data } = useQuery<AppointmentResponse[]>({
     queryFn: async () => {
       const url = new URL('/appointments', ENV.api_base_url);
 
@@ -42,7 +42,8 @@ export default function AppointmentPage() {
           onChangeDate={(date) => {
             setDate(getRangeForDate(date));
           }}
-          schedulers={CitasMock}
+          schedulers={data?.payload.body.data}
+          // schedulers={CitasMock}
         />
       ) : (
         <Scheduler />

@@ -64,7 +64,8 @@ export function schedulerDoctorsSanitizer(doctors: ReturnType<typeof getDoctors>
       const endHourIndex = hours.indexOf(endHour);
 
       return {
-        label: doctorData.name, // equivalente a item.label
+        label: ap.patient.fullName, // equivalente a item.label
+        subLabel: ap.treatment.name,
         startHourIndex,
         endHourIndex,
         span: endHourIndex - startHourIndex,

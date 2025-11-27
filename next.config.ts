@@ -9,9 +9,13 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 's3-sa-east-1.amazonaws.com',
-        port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'pixel-p1.s3.sa-east-1.amazonaws.com',
+        pathname: '/**',
+      }
     ],
   },
 };

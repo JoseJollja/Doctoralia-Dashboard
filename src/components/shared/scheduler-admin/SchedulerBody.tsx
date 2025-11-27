@@ -21,23 +21,32 @@ export default function SchedulerBody() {
       {/* Header de días */}
       <span className="border-r border-b border-slate-300"></span>
       {doctors.map((doctor, index) => {
-        if (!doctor)
+        if (!doctor || Object.keys(doctor).length === 0) {
           return (
             <div
               key={index}
               className="z-10 col-span-2 border border-slate-300 bg-white p-2 leading-none"
             />
           );
+        }
 
         const doctorId = Object.keys(doctor)[0];
         const doctorData = doctor[doctorId];
+
+        const doctorName = (doctorData?.name || '').trim() || 'John Doe';
+        const hasDrPrefix = doctorName.toLowerCase().startsWith('dr.');
+        
+        const nameToDisplay = hasDrPrefix
+          ? doctorName
+          : `Dr. ${doctorName}`;
+        const formattedName = nameToDisplay.split(' ').map(capitalizer).join(' ');
 
         return (
           <div
             key={index}
             className="z-10 col-span-2 border border-slate-300 bg-white p-2 leading-none"
           >
-            <p className="text-sm">{capitalizer(doctorData?.name || '')}</p>
+            <p className="text-sm">{formattedName}</p>
           </div>
         );
       })}
@@ -56,26 +65,34 @@ export default function SchedulerBody() {
       ))}
 
       {currentWeekSchedulers.map((event) =>
-        event.map((ap, apIdx) => (
-          <div
-            key={apIdx}
-            className="absolute h-full rounded-md bg-blue-400/90 p-1 text-xs text-white"
-            style={{
-              gridColumnStart: 2 + ap?.doctorIndex * 2,
-              gridColumnEnd: 2 + ap?.doctorIndex * 2 + 3, // <-- AQUI SE ARREGLA
-              gridRowStart: 2 + ap?.startHourIndex,
-              gridRowEnd: 2 + ap?.startHourIndex + ap?.span + 1,
-            }}
-          >
-            <p className="font-semibold">{ap.label}</p>
-            <p className="text-[10px] opacity-80">
-              {formatRange(
-                new Date(ap.original.startAt.replace(/Z$/, '')),
-                new Date(ap.original.endAt.replace(/Z$/, '')),
-              )}
-            </p>
-          </div>
-        )),
+        event.map((ap, apIdx) => {
+          const columnStart = 2 + ap?.doctorIndex * 2;
+          const columnEnd = columnStart + 2; // Cada doctor ocupa exactamente 2 columnas
+
+          return (
+            <div
+              key={apIdx}
+              className="absolute rounded-md bg-blue-400/90 p-1 text-xs text-white"
+              style={{
+                gridColumnStart: columnStart,
+                gridColumnEnd: columnEnd,
+                gridRowStart: 2 + ap?.startHourIndex,
+                gridRowEnd: 2 + ap?.startHourIndex + ap?.span + 1,
+                margin: '2px',
+                width: 'calc(100% - 4px)',
+                height: 'calc(100% - 4px)',
+              }}
+            >
+              <p className="font-semibold">{ap.label}</p>
+              <p className="text-[10px] opacity-80">
+                {formatRange(
+                  new Date(ap.original.startAt.replace(/Z$/, '')),
+                  new Date(ap.original.endAt.replace(/Z$/, '')),
+                )}
+              </p>
+            </div>
+          );
+        }),
       )}
     </div>
   );
