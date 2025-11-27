@@ -11,3 +11,13 @@ interface SanitizerDates {
   date: string;
   hours: string[];
 }
+
+interface WeekRange {
+  start: Date;
+  end: Date;
+}
+
+interface SchedulerValues {
+  label: string;
+  dates: WeekRange;
+}

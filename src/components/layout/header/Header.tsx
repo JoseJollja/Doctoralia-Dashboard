@@ -1,4 +1,5 @@
 import LogoIcon from '@/assets/icons/LogoIcon';
+import HeaderProfile from '@/components/shared/profile/HeaderProfile';
 import Search from '@/components/shared/search/Search';
 import { fetcher } from '@/libs/fetch';
 import { getPath } from '@/libs/getPath';
@@ -25,9 +26,7 @@ export default async function Header() {
           />
         </div>
         <ul className="flex items-center gap-3">
-          <li>
-            <Link href="#">Iniciar sesión</Link>
-          </li>
+          <HeaderProfile />
         </ul>
       </div>
     </header>

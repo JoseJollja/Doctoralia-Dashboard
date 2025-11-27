@@ -4,8 +4,8 @@ interface UseCloseDivProps {
   closeFunction?: (open: boolean) => void;
 }
 
-export const useClose = ({ closeFunction }: UseCloseDivProps) => {
-  const ref = useRef<HTMLDivElement>(null);
+export function useClose<T extends Node = HTMLDivElement>({ closeFunction }: UseCloseDivProps) {
+  const ref = useRef<T | null>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -25,4 +25,4 @@ export const useClose = ({ closeFunction }: UseCloseDivProps) => {
   }, [closeFunction]);
 
   return ref;
-};
+}

@@ -3,6 +3,8 @@
 @theme {
   --color-primary: #00c3a5;
   --color-primary-dark: #00b599;
+  --grid-template-columns-15: repeat(15, minmax(0, 1fr));
+  --grid-template-rows-15: repeat(15, minmax(0, 1fr));
 }
 
 button {

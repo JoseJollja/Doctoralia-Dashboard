@@ -31,3 +31,37 @@ export interface TreatmentsResponse {
   currency: string;
   durationMinutes: number;
 }
+
+export interface AppointmentResponse {
+  id: string;
+  doctorId: string;
+  patientId: string;
+  treatmentId: string;
+  startAt: string;
+  endAt: string;
+  status: string;
+  doctor: Doctor;
+  patient: Patient;
+  treatment: Treatment;
+}
+
+export interface Doctor {
+  id: string;
+  fullName: string;
+  specialty: string;
+  city: string;
+}
+
+export interface Patient {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+}
+
+export interface Treatment {
+  id: string;
+  name: string;
+  price: string;
+  currency: string;
+}
