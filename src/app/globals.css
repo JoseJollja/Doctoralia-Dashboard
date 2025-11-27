@@ -1,5 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-primary: #00c3a5;
+  --color-primary-dark: #00b599;
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+body {
+  @apply bg-slate-100;
 }

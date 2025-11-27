@@ -1,24 +1,35 @@
 import LogoIcon from '@/assets/icons/LogoIcon';
+import Search from '@/components/shared/search/Search';
+import { fetcher } from '@/libs/fetch';
+import { getPath } from '@/libs/getPath';
 import Link from 'next/link';
 
-export default function Header() {
+export default async function Header() {
+  const path = await getPath();
+
+  const specialtyData =
+    (path === '/buscar' && (await fetcher<string[]>('/doctors/specialties/list'))) || null;
+  const locationData =
+    (path === '/buscar' && (await fetcher<string[]>('/doctors/cities/list'))) || null;
+
   return (
     <header className="bg-primary flex w-full items-center justify-center gap-5 py-3 text-white">
-      <LogoIcon className="h-[30px] w-[235px]" />
-      <ul className="flex items-center gap-2">
-        <li>
-          <Link href="#">¿Cómo protegemos los datos?</Link>
-        </li>
-        <li>
-          <Link href="#">Pregunta al Experto</Link>
-        </li>
-        <li>
-          <Link href="#">Registrate gratis</Link>
-        </li>
-        <li>
-          <Link href="#">Iniciar sesión</Link>
-        </li>
-      </ul>
+      <div className="flex w-full max-w-7xl items-center justify-between">
+        <div className="flex items-center gap-1">
+          <Link href="/">
+            <LogoIcon className="h-[30px] w-[235px]" />
+          </Link>
+          <Search
+            specialtyData={specialtyData?.payload?.body.data}
+            locationData={locationData?.payload?.body.data}
+          />
+        </div>
+        <ul className="flex items-center gap-3">
+          <li>
+            <Link href="#">Iniciar sesión</Link>
+          </li>
+        </ul>
+      </div>
     </header>
   );
 }
